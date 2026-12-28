@@ -9,9 +9,7 @@
 			"!**/.vercel",
 			"!**/.netlify",
 			"!**/.vscode",
-			"!**/.astro",
-			"!**/*.md",
-			"!**/*.mdx"
+			"!**/.astro"
 		]
 	},
 	"formatter": {
