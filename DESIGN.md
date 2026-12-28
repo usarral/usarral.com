@@ -158,7 +158,9 @@ Radii are small and utilitarian: `2px` on inline code, `4px` (default `rounded`)
 
 ### Text Links
 - **Style:** underline with a small offset (`underline-offset-2`), default underline decoration inherits text color; on hover the decoration color switches to the link color and thickens (`decoration-2`).
-- **Character:** understated by default, becomes visibly "clickable" only on hover/focus — never colored at rest.
+- **Class:** `.usarral-link` in `src/styles/global.css`. Long-form post content gets the same look from Tailwind Typography.
+- **Tags:** the tag links on each article and in the blog sidebar drop the underline at rest and show it on hover (`no-underline hover:underline`), so a row of tags doesn't become a block of lines. The tags index page keeps the permanent underline.
+- **Character:** understated: the underline marks the link and the color appears only on hover — never colored at rest.
 
 ### Icon Toggle Buttons (theme / language / search)
 - **Shape:** `rounded-md` (6px), fixed 36×36px hit target (`h-9 w-9`), 8px internal padding.
