@@ -4,10 +4,10 @@ minimumReleaseAge: 1440
 
 overrides:
   sharp: ^0.35.5
-  yaml: '>=2.8.3'
+  yaml: ">=2.8.3"
 
 allowBuilds:
-  '@biomejs/biome': true
-  '@tailwindcss/oxide': true
+  "@biomejs/biome": true
+  "@tailwindcss/oxide": true
   esbuild: true
   sharp: true
