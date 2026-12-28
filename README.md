@@ -128,10 +128,10 @@ The site deploys to Vercel from `main`; pull requests get a preview deployment. 
 
 ## Quality and workflow
 
-- **Biome** is the only linter and formatter (tabs, 100 columns). **Husky** runs `biome check` on the staged files before every commit and `astro check` before every push.
+- **Biome** is the only linter and formatter (tabs, 100 columns); it skips Markdown. **Husky** runs `biome check` on the staged files before every commit and `astro check` before every push.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), enforced by commitlint. See [docs/COMMIT_CONVENTIONS.md](docs/COMMIT_CONVENTIONS.md).
 - `main` is protected: changes go through pull requests.
-- **CI** (`.github/workflows/ci.yml`) runs the type check and the build on every push and pull request.
+- **CI** (`.github/workflows/ci.yml`) runs Biome, the type check and the build on every push and pull request.
 - **Renovate** opens the dependency updates; majors wait for approval in the Dependency Dashboard.
 
 ## Acknowledgements
