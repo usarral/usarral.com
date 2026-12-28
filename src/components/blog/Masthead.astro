@@ -83,7 +83,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 			{data.tags.map((tag, i) => (
 				<>
 					<span class="contents">
-						<a class="usarral-link inline-block before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/${locale}/tags/${tag}/`}><span class="sr-only">{t("posts.viewMoreWithTag")}</span>{tag}
+						<a class="usarral-link inline-block no-underline before:content-['#'] hover:underline" data-pagefind-filter={`tag:${tag}`} href={`/${locale}/tags/${tag}/`}><span class="sr-only">{t("posts.viewMoreWithTag")}</span>{tag}
 						</a>{i < data.tags.length - 1 && ", "}
 					</span>
 				</>
