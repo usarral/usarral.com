@@ -2,33 +2,33 @@
 name: usarral.com
 description: A terminal-flat, monospace developer site where one accent color blooms coral by day and cactus-green by night.
 colors:
-  paper-white: "oklch(98.48% 0 0)"
-  heading-ink: "oklch(18.15% 0 0)"
-  ink-slate: "oklch(26.99% 0.0096 235.05)"
-  desert-bloom: "oklch(55.27% 0.195 19.06)"
+  paper-white: "#fbfaf9"
+  heading-ink: "#2b2e33"
+  ink-slate: "#2b2e33"
+  desert-bloom: "#c94126"
   muted-teal-link: "oklch(55.44% 0.0431 185.69)"
-  quote-bloom: "oklch(55.27% 0.195 19.06)"
+  quote-bloom: "#c94126"
 typography:
   headline:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "normal"
   title:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "normal"
   body:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
   label:
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.4
@@ -63,9 +63,8 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
     padding: "2px 6px"
+  # Background and text come from each technology (src/data/techColors.ts), not from this palette.
   tech-pill-active:
-    backgroundColor: "{colors.desert-bloom}"
-    textColor: "#ffffff"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
     padding: "2px 6px"
@@ -102,25 +101,27 @@ This is a personal, text-first site for a developer audience as much as a recrui
 
 ## Colors
 
-The palette is minimal and role-driven: a near-white/near-black ink pair, one accent, and one link color — all defined in OKLCH as the project's normative color space.
+The palette is minimal and role-driven: a near-white/near-black ink pair, one accent, and one link color. The tokens live in `src/styles/global.css`, which is the source of truth: hex for everything except the link color, which is in OKLCH.
 
 ### Primary
-- **Desert Bloom** (`oklch(55.27% 0.195 19.06)` in light mode / **Cactus Night** `oklch(70.91% 0.1415 163.7)` in dark mode): the one accent color in the system. Used for the accent-color caret, hover states on nav links and icon toggles, active tech pills, and quote marks. It is the only color in the system that visibly changes identity between themes.
+- **Desert Bloom** (`#c94126` in light mode / **Cactus Night** `#4cbe8a` in dark mode): the one accent color in the system. Used for the accent-color caret, header nav links, hover states on icon toggles, and quotes. The light value is dark enough to pass WCAG AA (4.5:1) as text on Paper White; check the contrast before changing it.
 
 ### Neutral
-- **Paper White** (`oklch(98.48% 0 0)` light / **Night Slate** `oklch(23.64% 0.0045 248)` dark): page background (`--color-global-bg`).
-- **Ink Slate** (`oklch(26.99% 0.0096 235.05)` light / **Soft Fog** `oklch(83.54% 0 264)` dark): default body text color (`--color-global-text`).
-- **Heading Ink** (`oklch(18.15% 0 0)` light / near-white `oklch(94.66% 0 0)` dark): reserved for headings and card titles (`--color-accent-2`) — deliberately purer black/white than body text for contrast at larger sizes.
+- **Paper White** (`#fbfaf9` light / **Night Slate** `#1b1e22` dark): page background (`--color-global-bg`).
+- **Ink Slate** (`#2b2e33` light / **Soft Fog** `#fbfaf9` dark): default body text color (`--color-global-text`).
+- **Heading Ink** (`#2b2e33` light / `#fbfaf9` dark): headings, card titles and low-opacity borders (`--color-accent-2`). It currently has the same value as the body text in both themes, so headings stand out by size and weight, not color. It stays a separate token so the two can diverge.
 - **Muted Teal Link** (`oklch(55.44% 0.0431 185.69)` light / pink `oklch(70.44% 0.1133 349)` dark): underline/hover color for inline text links (`--color-link`), distinct from the accent.
 
 ### Named Rules
-**The Desert Bloom / Cactus Night Rule.** The accent color is not a fixed hue — it is a warm coral bloom (`oklch(55.27% 0.195 19.06)`) in light mode and a cactus green (`oklch(70.91% 0.1415 163.7)`) in dark mode. Any future work must preserve this theme-driven hue swap on the accent token rather than flattening it to one color across themes; it is the system's signature move, not an inconsistency to fix.
+**The Desert Bloom / Cactus Night Rule.** The accent color is not a fixed hue — it is a warm coral bloom (`#c94126`) in light mode and a cactus green (`#4cbe8a`) in dark mode. Any future work must preserve this theme-driven hue swap on the accent token rather than flattening it to one color across themes; it is the system's signature move, not an inconsistency to fix.
 
 **The One Accent Rule.** Only one accent color is active at a time. Tech pills borrow arbitrary brand colors for their own badges (see Components), but those are content-identity colors, not part of the site's own palette — they never bleed into buttons, links, or headings.
 
 ## Typography
 
-**Body Font:** `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` (system monospace stack; no webfont is loaded)
+**Body Font:** JetBrains Mono, self-hosted from `public/fonts/` (Regular 400, Medium 500 and Bold 700; only Regular and Bold are preloaded), with `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` as fallback. There is no 600 file, so `font-semibold` renders with Bold.
+
+**Exceptions:** code blocks use the system monospace stack (`src/site.config.ts`), and Open Graph images use Roboto Mono, bundled in `src/assets/`.
 
 **Character:** One monospace voice throughout — technical, unpretentious, terminal-like. There is no serif or humanist sans anywhere in the system; even page titles are set in the same face as body copy, just larger and bolder.
 
@@ -157,7 +158,9 @@ Radii are small and utilitarian: `2px` on inline code, `4px` (default `rounded`)
 
 ### Text Links
 - **Style:** underline with a small offset (`underline-offset-2`), default underline decoration inherits text color; on hover the decoration color switches to the link color and thickens (`decoration-2`).
-- **Character:** understated by default, becomes visibly "clickable" only on hover/focus — never colored at rest.
+- **Class:** `.usarral-link` in `src/styles/global.css`. Long-form post content gets the same look from Tailwind Typography.
+- **Tags:** the tag links on each article and in the blog sidebar drop the underline at rest and show it on hover (`no-underline hover:underline`), so a row of tags doesn't become a block of lines. The tags index page keeps the permanent underline.
+- **Character:** understated: the underline marks the link and the color appears only on hover — never colored at rest.
 
 ### Icon Toggle Buttons (theme / language / search)
 - **Shape:** `rounded-md` (6px), fixed 36×36px hit target (`h-9 w-9`), 8px internal padding.
