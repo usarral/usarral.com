@@ -49,7 +49,9 @@ export default defineConfig({
 		expressiveCode(expressiveCodeOptions),
 		icon(),
 		sitemap({
-			filter: (page) => !unlistedPostPaths.some((path) => page.includes(path)),
+			// "/" only redirects to a language, so it stays out of the sitemap too.
+			filter: (page) =>
+				new URL(page).pathname !== "/" && !unlistedPostPaths.some((path) => page.includes(path)),
 			i18n: {
 				defaultLocale: "en",
 				locales: {

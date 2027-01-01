@@ -18,7 +18,23 @@
 			"destination": "/es/",
 			"permanent": false
 		},
-		{ "source": "/", "destination": "/en/", "permanent": false }
+		{ "source": "/", "destination": "/en/", "permanent": false },
+		{
+			"source": "/blog/hugo-cms-installation-and-basic-site-creation{/}?",
+			"destination": "/en/posts/hugo-cms-installation/",
+			"permanent": true
+		},
+		{
+			"source": "/:section(posts|tags|projects|about){/}?",
+			"destination": "/en/:section/",
+			"permanent": true
+		},
+		{
+			"source": "/:section(posts|tags)/:slug([^/]+){/}?",
+			"destination": "/en/:section/:slug/",
+			"permanent": true
+		},
+		{ "source": "/rss.xml", "destination": "/en/rss.xml", "permanent": true }
 	],
 	"headers": [
 		{
