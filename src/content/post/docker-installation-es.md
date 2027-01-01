@@ -45,8 +45,6 @@ Configuración para usar Docker sin sudo:
 sudo usermod -a -G docker $USER
 # Para usarlo sin necesidad de reiniciar, ejecuta el siguiente comando para "iniciar sesión" en el grupo en la sesión actual
 newgrp docker
-# Otorgar permisos al socket del demonio de Docker
-sudo chmod 666 /var/run/docker.sock
 
 # Docker debería funcionar ahora; si aún no lo hace, necesitamos reiniciar el sistema
 reboot now
