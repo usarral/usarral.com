@@ -122,6 +122,7 @@ UI strings are in `src/i18n/ui.ts`, one object per language. Add every new key t
 The site deploys to Vercel from `main`; pull requests get a preview deployment. `vercel.json` holds:
 
 - the `/` redirect, chosen at the edge by the `lang` cookie, then `Accept-Language`, then English;
+- permanent redirects from the URLs used before the language prefix (`/posts/…`, `/tags/…`, `/rss.xml`) to their `/en/` version;
 - security headers, including a `Content-Security-Policy`.
 
 > If you add a third-party script, stylesheet, frame or API call, allow its origin in the CSP in `vercel.json`, and check that nothing is blocked in the browser console. Giscus (`giscus.app`), Umami (`stats.ignis.usarral.com`) and Pagefind (WebAssembly) are already allowed.
